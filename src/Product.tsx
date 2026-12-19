@@ -3,7 +3,7 @@ import { Maximize2, X } from "lucide-react";
 import { money, type snapshot } from "./order.ts";
 type Row = ReturnType<typeof snapshot>["rows"][number];
 
-export function Product({ row, shipped }: { row: Row; shipped: boolean }) {
+export function Product({ row }: { row: Row }) {
   const ref = useRef<HTMLDialogElement>(null);
   const url = "/products/" + row.id + ".webp";
   return (
@@ -41,24 +41,14 @@ export function Product({ row, shipped }: { row: Row; shipped: boolean }) {
           <p>Ваша заявка</p>
           <h2>{row.clientName}</h2>
           <p>Предложение поставщика</p>
-          <strong>
-            {row.matched
-              ? row.supplierName
-              : row.excluded
-                ? "Исключено по согласованию"
-                : "Ожидает подбора"}
-          </strong>
+          <strong>{row.offer}</strong>
           {row.matched && <div className="sku">{row.supplierSku}</div>}
           <dl>
             {Object.entries({
               Количество: row.quantity + " " + row.unit,
               "Цена за единицу": money(row.price),
               Сумма: money(row.amount),
-              Отгрузка: row.matched
-                ? shipped
-                  ? "Отгружено"
-                  : row.shippingEta
-                : "—",
+              Отгрузка: row.shipping,
             }).map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>

@@ -1,0 +1,247 @@
+.toolsRight,
+.historyTrigger,
+.options button,
+.historyPanel li,
+.decision,
+.totals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.historyTrigger {
+  color: #c6ccc5;
+  font-size: 13px;
+  padding: 10px;
+}
+.demoBox {
+  position: relative;
+}
+.options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  width: min(300px, 89vw);
+  border-radius: 16px;
+  background: #282c29;
+  border: 1px solid #444b45;
+  padding: 8px;
+  box-shadow: 0 12px 40px #0007;
+}
+.options p {
+  padding: 9px 10px;
+  font-size: 12px;
+}
+.options button {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.options button span {
+  font-size: 12px;
+  color: #b5bbaf;
+}
+.options button svg,
+.historyPanel small {
+  margin-left: auto;
+}
+.options button:hover,
+.options button[aria-pressed="true"] {
+  background: #35402e;
+  color: var(--lime);
+}
+.historyPanel h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+.historyPanel ol {
+  margin: 18px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.historyPanel li {
+  padding: 7px 0;
+}
+.historyPanel li svg,
+.historyPanel small {
+  color: var(--lime);
+}
+.historyPanel p {
+  margin: 6px 0 14px;
+}
+.historyPanel .receipt,
+.totals .receipt {
+  margin: 0;
+  grid-area: auto;
+}
+.historyPanel .receipt a,
+.totals .receipt a {
+  font-size: 14px;
+}
+.journey span,
+.meter i {
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    border-color 0.25s;
+}
+.journey .present span {
+  animation: appear 0.32s ease;
+}
+.decision {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.nextStep .decision button {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid #495046;
+  color: #e5ebe3;
+  margin: 0;
+}
+.nextStep .decision button:first-child {
+  background: var(--lime);
+  color: #162016;
+  border-color: transparent;
+}
+.nextStep .decision button:hover {
+  filter: brightness(1.13);
+  text-decoration: none;
+}
+.notice:not(:empty) {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--lime);
+  animation: appear 0.2s ease;
+}
+.totals {
+  margin-top: 16px;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: linear-gradient(110deg, #242a22, #1f2220);
+}
+.totals h2 {
+  font-size: 32px;
+  margin: 6px 0 10px;
+}
+.totals .receipt {
+  width: 280px;
+  padding: 0;
+  border: 0;
+}
+.tableBox tr.outstanding {
+  background: #ffbc4609;
+  box-shadow: inset 3px 0 #e8b264;
+}
+.outstanding .waiting {
+  font-weight: 550;
+}
+@media (min-width: 901px) {
+  .tableBox {
+    overflow: clip;
+  }
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-shadow: 0 1px var(--line);
+  }
+}
+@media (max-width: 1100px) {
+  .journey li:not(:last-child):after {
+    left: calc(50% + 28px);
+    width: calc(100% - 56px);
+  }
+  .process-head {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  .historyTrigger span {
+    display: none;
+  }
+  .historyTrigger {
+    padding: 7px;
+  }
+  .toolsRight {
+    gap: 4px;
+  }
+  .journey li:not(:last-child):after {
+    left: calc(50% + 21px);
+    width: calc(100% - 42px);
+  }
+  .totals {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 17px;
+  }
+  .totals .receipt {
+    width: 100%;
+    margin-top: 7px;
+  }
+  .tabs button {
+    white-space: normal;
+  }
+  .tabs button:nth-child(2) {
+    flex: 1.45;
+  }
+  .tabs button:last-child {
+    flex: 1.25;
+  }
+  .journey em {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .journey span {
+    width: 31px;
+    height: 31px;
+  }
+  .journey li:not(:last-child):after {
+    left: calc(50% + 18px);
+    width: calc(100% - 36px);
+    top: 15px;
+  }
+  .journey em {
+    font-size: 9px;
+  }
+  .tabs button {
+    font-size: 11px;
+  }
+  .decision button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.payerDetails dl div {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  align-items: baseline;
+  gap: 8px;
+}
+.payerDetails dd {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@media (max-width: 480px) {
+  .payerDetails dl div {
+    display: block;
+  }
+  .decision button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (min-width: 901px) and (max-width: 1070px) {
+  .journey b {
+    display: none;
+  }
+  .journey em {
+    display: block;
+  }
+}

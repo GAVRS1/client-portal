@@ -1,32 +1,29 @@
 import { useState, useRef, useEffect } from "react";
 import {
   Check,
-  ChevronDown,
   Copy,
   ClipboardCheck,
   Search,
   FileText,
   Package,
   Truck,
-  SlidersHorizontal,
-  ArrowDownToLine,
+  ListChecks,
   ArrowUpRight,
   Info,
-  Clock3,
-  CircleCheck,
 } from "lucide-react";
-import { order, stages, money, type snapshot } from "./order.ts";
+import { order, stages, positions, type Data, type Action } from "./order.ts";
 import "./overview.css";
 
-const symbols = [ClipboardCheck, Search, FileText, Package, Truck];
-const mobileSteps = ["Приём", "Подбор", "Условия", "Сборка", "Отгрузка"];
+import { Invoice } from "./Invoice";
+import { History } from "./History";
+import { Demo } from "./Demo";
+const symbols = [ClipboardCheck, Search, ListChecks, FileText, Package, Truck];
 type Props = {
-  stage: number;
-  data: ReturnType<typeof snapshot>;
-  onStage: (step: number) => void;
+  data: Data;
+  change: (action: Action) => void;
   onPending: () => void;
+  notice: string;
 };
-
 function CopyNumber() {
   const [message, setMessage] = useState("");
   const timer = useRef<number>(0);
@@ -58,67 +55,9 @@ function CopyNumber() {
   );
 }
 
-function Invoice({ stage, data }: { stage: number; data: Props["data"] }) {
-  const { invoice, paid, total, count } = data;
-  return (
-    <section className="panel invoice" aria-label="Учебный счёт">
-      <svg
-        className="threads"
-        aria-hidden="true"
-        viewBox="0 0 360 200"
-        fill="none"
-      >
-        {Array.from({ length: 26 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${i * 5} -30 C 300 ${-30 + i * 2}, 120 ${165 - i * 4}, 380 ${206 - i * 4}`}
-          />
-        ))}
-      </svg>
-      <div className="invoice-head">
-        <span>{invoice ? "Счёт № " + order.invoice.number : "Счёт"}</span>
-        <span
-          className={
-            "payment " + (paid ? "settled" : invoice ? "waitingPay" : "")
-          }
-        >
-          {paid ? <CircleCheck size={14} /> : <Clock3 size={14} />}
-          {paid ? "Оплачен" : invoice ? "Не оплачен" : "Не выставлен"}
-        </span>
-      </div>
-      <div className="invoice-main">
-        <div aria-live="polite">
-          <h2>{invoice ? money(total) : "Ждём подбора"}</h2>
-          {invoice && <span>{count} позиций в счёте</span>}
-        </div>
-        <img src="/invoice.svg" alt="" width="90" height="90" />
-      </div>
-      <p>
-        {
-          [
-            "Когда подберём товары и уточним цены, здесь появится PDF со счётом.",
-            "Тройник пока не включён. После подбора сумма может измениться.",
-            "Стоимость согласована. Тройник исключён из поставки.",
-            "В PDF сохранён статус на дату выставления счёта.",
-            "В PDF сохранён статус на дату выставления счёта.",
-          ][stage]
-        }
-      </p>
-      {invoice && (
-        <div className="receipt">
-          <a download={order.invoice.filename} href={order.invoice.url}>
-            <ArrowDownToLine size={20} />
-            {paid ? "Скачать исходный счёт" : "Скачать счёт"} <span>PDF</span>
-          </a>
-          <small>Учебный документ · Не для оплаты</small>
-        </div>
-      )}
-    </section>
-  );
-}
-
-export function Overview({ stage, data, onStage, onPending }: Props) {
-  const { count, rows } = data;
+export function Overview({ data, change, onPending, notice }: Props) {
+  const { stage, count, rows, approved } = data;
+  const onStage = (i: number) => change({ type: "preview", stage: i });
   return (
     <>
       <div className="heading">
@@ -126,35 +65,23 @@ export function Overview({ stage, data, onStage, onPending }: Props) {
           <h1>Заявка № {order.number}</h1>
           <CopyNumber />
         </div>
-        <label className="demo">
-          <SlidersHorizontal size={16} /> Демо<span>режим</span>
-          <ChevronDown size={16} />
-          <select
-            value={stage}
-            aria-label="Демонстрация этапов"
-            onChange={(e) => onStage(+e.target.value)}
-          >
-            {stages.map((s, i) => (
-              <option key={i} value={i}>
-                {i + 1}. {s[1]}
-                {i === 1 ? " (исходные данные)" : ""}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="toolsRight">
+          <History data={data} notice={notice} />
+          <Demo stage={stage} select={onStage} />
+        </div>
       </div>
       <div className="overview">
         <section className="panel process" aria-label="Ход обработки заявки">
           <div className="process-head">
             <div aria-live="polite">
               <div className="kicker">
-                <i /> Этап {stage + 1} из 5
+                <i /> Этап {stage + 1} из {stages.length}
               </div>
-              <h2 key={stage}>{stages[stage][1]}</h2>
+              <h2 key={stage}>{stages[stage].title}</h2>
             </div>
             <div className="meter">
               <div>
-                {stage < 2 ? "Подобрано" : "Согласовано"}{" "}
+                {!approved ? "Подобрано" : "Согласовано"}{" "}
                 <strong>
                   {count} из {rows.length}
                 </strong>
@@ -167,7 +94,7 @@ export function Overview({ stage, data, onStage, onPending }: Props) {
             </div>
           </div>
           <ol className="journey" aria-label="Переключить этап в деморежиме">
-            {stages.map(([label, title], i) => {
+            {stages.map(({ label, title, short }, i) => {
               const Icon = i < stage ? Check : symbols[i];
               return (
                 <li
@@ -184,7 +111,7 @@ export function Overview({ stage, data, onStage, onPending }: Props) {
                       <Icon size={21} />
                     </span>
                     <b>{label}</b>
-                    <em>{mobileSteps[i]}</em>
+                    <em>{short}</em>
                   </button>
                 </li>
               );
@@ -193,27 +120,36 @@ export function Overview({ stage, data, onStage, onPending }: Props) {
           <div className="nextStep">
             <Info size={18} />
             <div>
-              <strong>
-                {
-                  [
-                    "Проверим список товаров",
-                    "От вас пока ничего не требуется",
-                    "Проверьте счёт",
-                    "Оплата получена",
-                    "Проверьте товары при получении",
-                  ][stage]
-                }
-              </strong>
-              <p>{stages[stage][2]}</p>
+              <strong>{stages[stage].action}</strong>
+              <p>
+                {stage === 1 ? "В подборе — " + data.missingNames + ". " : null}
+                {stages[stage].description}
+              </p>
+              {stage === 2 && (
+                <>
+                  <p>Без предложения — {data.missingNames}.</p>
+                  <div className="decision">
+                    <button onClick={() => change({ type: "accept" })}>
+                      Согласовать · {positions(count)}
+                    </button>
+                    <button onClick={() => change({ type: "wait" })}>
+                      Продолжить ожидание
+                    </button>
+                  </div>
+                </>
+              )}
               {stage === 1 && (
                 <button onClick={onPending}>
                   Показать позицию в подборе <ArrowUpRight size={15} />
                 </button>
               )}
+              <div className="notice" role="status">
+                {notice}
+              </div>
             </div>
           </div>
         </section>
-        <Invoice stage={stage} data={data} />
+        <Invoice data={data} />
       </div>
     </>
   );

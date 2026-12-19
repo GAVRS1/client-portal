@@ -22,12 +22,12 @@ test("До подбора нет суммы и счёта", () => {
   assert.ok(s.rows.every((r) => r.amount === null));
 });
 test("Предложение, оплата и отгрузка сохраняют состав счёта", () => {
-  for (const i of [2, 3, 4]) {
+  for (const i of [3, 4, 5]) {
     const s = snapshot(i);
     assert.equal(s.rows[9].excluded, true);
     assert.equal(s.pending, 0);
     assert.equal(s.total, 13178600);
-    assert.equal(s.paid, i >= 3);
+    assert.equal(s.paid, i >= 4);
     assert.ok(s.invoice);
   }
 });

@@ -3,3 +3,6 @@ dist/
 .netlify/
 .env*
 *.log
+
+test-results/
+playwright-report/
