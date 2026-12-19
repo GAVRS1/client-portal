@@ -1,35 +1,22 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  ArrowDownToLine,
-  Building2,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  ClipboardCheck,
-  FileText,
-  Package,
-  Search,
-  SlidersHorizontal,
-  Truck,
-  X,
-  CornerDownRight,
-  Info,
-} from "lucide-react";
+import { ChevronDown, X, Search, CornerDownRight } from "lucide-react";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./style.css";
-import { order, stages, snapshot, money } from "./order.ts";
+import { Overview } from "./Overview";
+import { order, snapshot, money } from "./order.ts";
 import { Product } from "./Product";
 
-const icons = [ClipboardCheck, Search, FileText, Package, Truck];
 const { payer } = order;
 function App() {
   const [stage, setStage] = useState(1);
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  const { rows, count, total, paid, invoice, pending } = snapshot(stage);
+  const data = snapshot(stage);
+  const { rows, count, pending } = data;
+  const list = useRef<HTMLHeadingElement>(null);
   const visible = rows.filter(
     (r) =>
       (filter === 0 || (filter === 1 ? r.matched : !r.matched)) &&
@@ -48,124 +35,44 @@ function App() {
             Гектор
           </div>
           <span className="cabinet">Кабинет покупателя</span>
-          <label className="demo ml-auto flex items-center gap-2">
-            <SlidersHorizontal size={16} /> Демо
-            <span> · Этап {stage + 1} из 5</span>
-            <ChevronDown size={16} />
-            <select
-              value={stage}
-              aria-label="Демонстрация этапов"
-              onChange={(e) => {
-                setStage(+e.target.value);
-                setFilter(0);
-                setQuery("");
-              }}
-            >
-              {stages.map((s, i) => (
-                <option key={i} value={i}>
-                  {i + 1}. {s[1]}
-                  {i === 1 ? " (исходные данные)" : ""}
-                </option>
-              ))}
-            </select>
-          </label>
+
           <button
-            className="avatar"
             onClick={details}
-            aria-label="Данные организации"
+            className="organization"
+            aria-label="Реквизиты плательщика"
           >
-            УП
+            <span className="initials">УП</span>
+            <span>{payer.name}</span>
+            <ChevronDown size={16} />
           </button>
         </div>
       </header>
       <main className="wrap">
-        <div className="heading flex flex-wrap items-center justify-between gap-3">
-          <h1>Заявка № {order.number}</h1>
-          <button onClick={details} className="payer flex items-center gap-2">
-            <Building2 size={17} />
-            {payer.name}
-            <ChevronRight size={16} />
-          </button>
-        </div>
-        <section
-          className="summary grid"
-          aria-label="Состояние заявки"
-          aria-live="polite"
-          key={stage}
-        >
-          <div className="panel status">
-            <div className="flex items-center justify-between">
-              <span className="eyebrow">Обработка заявки</span>
-              <span className="counter">Этап {stage + 1} из 5</span>
-            </div>
-            <div className="stageTitle">
-              <h2>{stages[stage][1]}</h2>
-              <span>
-                {stage < 2
-                  ? "Подобрано " + count + " из " + rows.length
-                  : "Согласовано " + count + " из " + rows.length}
-              </span>
-            </div>
-            <ol className="steps flex">
-              {stages.map(([label], i) => {
-                const Icon = i < stage ? Check : icons[i];
-                return (
-                  <li
-                    key={i}
-                    className={i === stage ? "now" : i < stage ? "done" : ""}
-                    aria-current={i === stage ? "step" : undefined}
-                  >
-                    <div>
-                      <Icon size={20} />
-                    </div>
-                    {label}
-                  </li>
-                );
-              })}
-            </ol>
-            <p className="note flex gap-2">
-              <Info size={17} />
-              {stages[stage][2]}
-            </p>
-          </div>
-          <div className="panel bill flex flex-col">
-            <div className="flex items-center justify-between gap-1">
-              <span className="eyebrow">
-                {invoice ? "Счёт на " + count + " позиций" : "Счёт"}
-              </span>
-              <span className={"chip " + (paid ? "paid" : "")}>
-                {invoice ? (paid ? "Оплачен" : "Не оплачен") : "Не выставлен"}
-              </span>
-            </div>
-            <h2>{invoice ? money(total) : "Расчёт впереди"}</h2>
-            <p>
-              {
-                [
-                  "Счёт появится после подбора товаров.",
-                  "Итог может измениться. Тройник DN160/110 пока не включён в счёт.",
-                  "Тройник исключён из суммы по согласованию.",
-                  "В исходном PDF указан статус на дату выставления.",
-                  "В исходном PDF указан статус на дату выставления.",
-                ][stage]
-              }
-            </p>
-            {invoice && (
-              <a
-                className="download flex items-center justify-center gap-2"
-                download={order.invoice.filename}
-                href={order.invoice.url}
-              >
-                <ArrowDownToLine size={19} />
-                {paid ? "Исходный счёт" : "Скачать счёт"}
-                <span>PDF</span>
-              </a>
-            )}
-            {invoice && <small>Учебный счёт · Не для оплаты</small>}
-          </div>
-        </section>
+        <Overview
+          stage={stage}
+          data={data}
+          onStage={(i) => {
+            setStage(i);
+            setQuery("");
+            setFilter(0);
+          }}
+          onPending={() => {
+            setFilter(2);
+            setQuery("");
+            requestAnimationFrame(() => {
+              list.current?.focus({ preventScroll: true });
+              list.current?.scrollIntoView({
+                block: "start",
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
+            });
+          }}
+        />
         <section className="items">
           <div className="tools flex items-center justify-between gap-4 flex-wrap">
-            <h2>
+            <h2 ref={list} tabIndex={-1}>
               Позиции заявки <span>{rows.length}</span>
             </h2>
             <div className="actions flex gap-3">

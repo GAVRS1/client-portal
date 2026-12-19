@@ -20,8 +20,7 @@ a {
     color 0.18s,
     transform 0.18s;
 }
-button:hover,
-.payer:hover {
+button:hover {
   color: var(--lime);
 }
 :focus-visible,
@@ -63,19 +62,12 @@ h2 {
   border-left: 1px solid #444945;
   color: #c2c7c3;
 }
-.demo,
 .search {
   border: 1px solid #404440;
   padding: 9px 13px;
   border-radius: 10px;
   font-size: 13px;
   position: relative;
-}
-.demo:hover {
-  background: #292c29;
-}
-.demo span {
-  color: var(--muted);
 }
 select {
   opacity: 0;
@@ -87,180 +79,20 @@ option {
   background: #212321;
   color: white;
 }
-.avatar {
-  margin-left: 20px;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  background: #323d2c;
-  color: var(--lime);
-  font-weight: 600;
-}
-.heading {
-  margin: 34px 0 25px;
-}
-h1 {
-  font-size: 36px;
-}
-.payer {
-  color: #c8ccc9;
-}
-.payer svg {
-  color: #989e99;
-}
-.summary {
-  grid-template-columns: 1.95fr 1fr;
-  gap: 20px;
-  animation: appear 0.24s ease;
-}
 .panel,
 dialog {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
 }
-.status,
-.bill {
-  padding: 24px 28px;
-}
-.eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  color: #bac0bb;
-}
-.counter {
-  font-size: 12px;
-  color: var(--muted);
-}
 h2 {
   font-size: 25px;
-}
-.status h2 {
-  margin-top: 7px;
-}
-.steps {
-  margin: 25px 0 22px;
-  justify-content: space-between;
-}
-.steps li {
-  position: relative;
-  text-align: center;
-  color: #a6ada8;
-  font-size: 13px;
-  flex: 1;
-}
-.steps li:first-child {
-  margin-left: -4%;
-}
-.steps li:last-child {
-  margin-right: -4%;
-}
-.steps li div {
-  margin: 0 auto 9px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #2c302d;
-  border: 1px solid #3c413d;
-}
-.steps li:not(:last-child):after {
-  content: "";
-  position: absolute;
-  left: calc(50% + 28px);
-  width: calc(100% - 56px);
-  height: 2px;
-  top: 20px;
-  background: #40453f;
-}
-.steps .done div {
-  color: var(--lime);
-  background: #34432b;
-  border-color: #516840;
-}
-.steps li.done:after {
-  background: var(--lime);
-}
-.steps .now {
-  color: var(--lime);
-  font-weight: 600;
-}
-.steps .now div {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: #182010;
-  box-shadow: 0 0 0 5px #bcfa7216;
-}
-.note {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  align-items: flex-start;
-}
-.note svg {
-  margin-top: 2px;
 }
 p,
 footer {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
-}
-.bill {
-  background: linear-gradient(125deg, #272d25, #202321 76%);
-  border-color: #3a4236;
-}
-.chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #ffca7b;
-  background: #463923;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-.chip:before {
-  content: "";
-  border-radius: 50%;
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-}
-.paid {
-  background: #34432b;
-  color: var(--lime);
-}
-.bill h2 {
-  font-size: 36px;
-  margin: 9px 0 6px;
-}
-.bill p {
-  margin-bottom: 20px;
-}
-.download {
-  margin-top: auto;
-  color: #192316;
-  background: var(--lime);
-  height: 46px;
-  border-radius: 10px;
-  font-weight: 650;
-  font-size: 15px;
-}
-.download span {
-  font-size: 11px;
-  background: #17221519;
-  padding: 2px 6px;
-  border-radius: 5px;
-}
-.download:hover {
-  background: #ceff94;
-  transform: translateY(-1px);
-}
-.bill small {
-  text-align: center;
-  color: #afb5ad;
-  margin-top: 10px;
 }
 .tools {
   margin: 35px 0 18px;
@@ -431,17 +263,6 @@ td small {
   }
 }
 @media (max-width: 1050px) {
-  .summary {
-    grid-template-columns: 1.6fr 1fr;
-    gap: 14px;
-  }
-  .status,
-  .bill {
-    padding: 20px;
-  }
-  .steps li {
-    font-size: 11px;
-  }
   th,
   td {
     padding: 12px 6px;
@@ -457,12 +278,6 @@ td small {
   }
   .search {
     flex: 1;
-  }
-  .summary {
-    grid-template-columns: 1fr;
-  }
-  .steps li {
-    font-size: 13px;
   }
   .tableBox {
     border: 0;
@@ -530,8 +345,7 @@ td small {
   }
 }
 @media (max-width: 680px) {
-  .cabinet,
-  .demo span {
+  .cabinet {
     display: none;
   }
   header .wrap {
@@ -543,48 +357,8 @@ td small {
   .brand img {
     width: 27px;
   }
-  .avatar {
-    margin-left: 12px;
-    width: 34px;
-    height: 34px;
-    font-size: 12px;
-  }
-  .demo {
-    padding: 7px 10px;
-  }
-  .heading {
-    margin: 24px 0 19px;
-  }
-  h1 {
-    font-size: 28px;
-  }
   h2 {
     font-size: 22px;
-  }
-  .payer {
-    font-size: 13px;
-  }
-  .steps li {
-    font-size: 10px;
-  }
-  .steps li div {
-    width: 33px;
-    height: 33px;
-  }
-  .steps li svg {
-    width: 16px;
-  }
-  .steps li:not(:last-child):after {
-    left: calc(50% + 21px);
-    width: calc(100% - 42px);
-    top: 16px;
-  }
-  .status,
-  .bill {
-    padding: 17px;
-  }
-  .bill h2 {
-    font-size: 31px;
   }
   .actions {
     flex-direction: column;
@@ -605,33 +379,6 @@ td small {
     margin: 26px 0 12px;
   }
 }
-@media (max-width: 420px) {
-  .steps {
-    flex-direction: column;
-    gap: 11px;
-    margin: 18px 0;
-  }
-  .steps li,
-  .steps li:first-child,
-  .steps li:last-child {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-  }
-  .steps li div {
-    margin: 0;
-    width: 29px;
-    height: 29px;
-  }
-  .steps li:not(:last-child):after {
-    top: 29px;
-    left: 14px;
-    width: 1px;
-    height: 11px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -639,20 +386,6 @@ td small {
   }
 }
 
-.stageTitle {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.stageTitle span {
-  color: var(--lime);
-  font-weight: 550;
-  font-size: 13px;
-  border-radius: 20px;
-  padding: 4px 11px;
-  background: #bcfa7211;
-}
 .thumb,
 .inspector figure {
   background: radial-gradient(ellipse at 38% 30%, #424843, #292e2b 82%);
@@ -747,10 +480,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 @media (min-width: 1051px) {
-  table,
-  .note,
-  .bill p,
-  .eyebrow {
+  table {
     font-size: 14px;
   }
   td:first-child > div > div {
@@ -776,12 +506,6 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 530px) {
-  .stageTitle {
-    gap: 7px;
-  }
-  .stageTitle span {
-    font-size: 12px;
-  }
   .thumb {
     width: 86px;
     height: 84px;

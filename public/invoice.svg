@@ -1,0 +1,14 @@
+<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sheet" x2=".8" y2="1"><stop stop-color="#f8ffe9"/><stop offset="1" stop-color="#91b770"/></linearGradient>
+<linearGradient id="back" x2="1" y2="1"><stop stop-color="#ddffaf"/><stop offset="1" stop-color="#4f7041"/></linearGradient>
+</defs>
+<g transform="rotate(-9 50 54)"><rect x="15" y="17" width="60" height="80" rx="7" fill="#43533d" stroke="#90af76"/><rect x="21" y="13" width="60" height="80" rx="7" fill="url(#back)"/></g>
+<g transform="rotate(12 60 55)">
+<path d="M37 9H71L93 31V88Q93 95 86 95H37Q30 95 30 88V16Q30 9 37 9" fill="#19351b" opacity=".55" transform="translate(-2 4)"/>
+<path d="M37 9H71L93 31V88Q93 95 86 95H37Q30 95 30 88V16Q30 9 37 9" fill="url(#sheet)" stroke="#d7f6bd"/>
+<path d="M71 9V25Q71 31 77 31H93" fill="#739b56"/>
+<path d="M42 35l5-14h14l-2 5h-8l-3 9zm8 0 3-7h6l-1 3h-2l-1 4z" fill="#365034"/>
+<path d="M43 48H80M43 56H80M43 64H64" stroke="#537443" stroke-width="3" stroke-linecap="round"/>
+<path d="M61 80H80" stroke="#365034" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
