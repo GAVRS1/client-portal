@@ -98,7 +98,14 @@ function App() {
               <span className="eyebrow">Обработка заявки</span>
               <span className="counter">Этап {stage + 1} из 5</span>
             </div>
-            <h2>{stages[stage][1]}</h2>
+            <div className="stageTitle">
+              <h2>{stages[stage][1]}</h2>
+              <span>
+                {stage < 2
+                  ? "Подобрано " + count + " из " + rows.length
+                  : "Согласовано " + count + " из " + rows.length}
+              </span>
+            </div>
             <ol className="steps flex">
               {stages.map(([label], i) => {
                 const Icon = i < stage ? Check : icons[i];
@@ -135,7 +142,7 @@ function App() {
               {
                 [
                   "Счёт появится после подбора товаров.",
-                  "Сумма может измениться после подбора последней позиции.",
+                  "Итог может измениться. Тройник DN160/110 пока не включён в счёт.",
                   "Тройник исключён из суммы по согласованию.",
                   "В исходном PDF указан статус на дату выставления.",
                   "В исходном PDF указан статус на дату выставления.",
@@ -196,7 +203,7 @@ function App() {
               <thead>
                 <tr>
                   {[
-                    "Позиция в заявке",
+                    "Ваша заявка",
                     "Предложение поставщика",
                     "Кол-во",
                     "Цена за ед.",
@@ -211,8 +218,8 @@ function App() {
                 {visible.map((r) => (
                   <tr key={r.id}>
                     <td>
-                      <div className="flex items-center gap-3">
-                        <Product id={r.id} />
+                      <div className="flex items-center gap-4">
+                        <Product row={r} shipped={stage === 4} />
                         <div>
                           <small>В заявке</small>
                           {r.clientName}
@@ -227,7 +234,7 @@ function App() {
                             <>
                               <small>Предложение</small>
                               {r.supplierName}
-                              <span className="sku">{r.supplierSku}</span>
+                              <span className="sku">Арт. {r.supplierSku}</span>
                             </>
                           ) : (
                             <span className="waiting">
